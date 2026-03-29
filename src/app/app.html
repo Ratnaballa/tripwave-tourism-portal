@@ -7,34 +7,100 @@
     <li><a routerLink="/home">Home</a></li>
     <li><a routerLink="/destinations">Destinations</a></li>
     <li><a routerLink="/packages">Packages</a></li>
+    <li><a routerLink="/my-bookings">My Bookings</a></li>
     <li><a routerLink="/contact">Contact</a></li>
+    <div class="wishlist-wrapper">
+      <a routerLink="/wishlist" class="wishlist-icon">
+        <i class="fa-solid fa-heart"></i>
+      </a>
+      <span class="badge">{{ wishlistCount }}</span>
+    </div>
   </ul>
-  <button class="login-btn">Login</button>
+  <button class="primary-btn login-btn" *ngIf="!isLoggedIn" routerLink="/login">Login</button>
+  <div class="user-chip" *ngIf="isLoggedIn" routerLink="/profile">
+    <span class="user-avatar">{{ userName[0] | uppercase }}</span>
+    <span class="user-name">{{ userName }}</span>
+  </div>
 </nav>
-<!-- PAGE CONTENT WRAPPER -->
-<div class="page-content">
+  <div class="page-content">
   <router-outlet></router-outlet>
 </div>
-<!-- Sidebar Overlay -->
-<div class="sidebar-overlay"
-     *ngIf="isSidebarOpen"
-     (click)="toggleSidebar()">
-</div>
-<!-- Sidebar -->
+<div class="sidebar-overlay" *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
 <div class="sidebar" [class.open]="isSidebarOpen">
+
   <div class="sidebar-header">
     <h3>🌊 TripWave</h3>
     <span class="close-btn" (click)="toggleSidebar()">✖</span>
   </div>
-  <ul class="sidebar-links">
-    <li>⚙ Settings</li>
-    <li>🔔 Notifications</li>
-    <li>📊 Reports</li>
-    <li>🆘 Support</li>
-    <hr>
-    <li>🔑 Sign In</li>
-    <li>🚪 Sign Out</li>
-  </ul>
+
+  <div class="sb-user-card" *ngIf="isLoggedIn">
+    <div class="sb-user-avatar">{{ userName[0] | uppercase }}</div>
+    <div class="sb-user-info">
+      <span class="sb-user-name">{{ userName }}</span>
+      <span class="sb-user-tag">Traveller</span>
+    </div>
+  </div>
+
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">NAVIGATE</span>
+    <ul class="sidebar-links">
+      <li routerLink="/home"         (click)="toggleSidebar()">
+        <span class="sb-icon">🏠</span> Home
+      </li>
+      <li routerLink="/destinations" (click)="toggleSidebar()">
+        <span class="sb-icon">🗺️</span> Destinations
+      </li>
+      <li routerLink="/packages"     (click)="toggleSidebar()">
+        <span class="sb-icon">✈️</span> Packages
+      </li>
+      <li routerLink="/my-bookings"  (click)="toggleSidebar()">
+        <span class="sb-icon">🧳</span> My Bookings
+      </li>
+      <li routerLink="/wishlist"     (click)="toggleSidebar()">
+        <span class="sb-icon">❤️</span>
+        <span class="sb-link-text">Wishlist</span>
+        <span class="sb-badge" *ngIf="wishlistCount > 0">{{ wishlistCount }}</span>
+      </li>
+      <li routerLink="/contact"      (click)="toggleSidebar()">
+        <span class="sb-icon">📬</span> Contact
+      </li>
+    </ul>
+  </div>
+
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">ACCOUNT</span>
+    <ul class="sidebar-links">
+      <li routerLink="/profile"  (click)="toggleSidebar()">
+        <span class="sb-icon">👤</span> Profile
+      </li>
+      <li routerLink="/settings" (click)="toggleSidebar()">
+        <span class="sb-icon">⚙️</span> Settings
+      </li>
+    </ul>
+  </div>
+
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">FEATURES</span>
+    <ul class="sidebar-links">
+      <li routerLink="/offers" (click)="toggleSidebar()">
+        <span class="sb-icon">🎁</span> Offers
+      </li>
+    </ul>
+  </div>
+
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">SUPPORT</span>
+    <ul class="sidebar-links">
+      <li routerLink="/support" (click)="toggleSidebar()">
+        <span class="sb-icon">🆘</span> Support
+      </li>
+    </ul>
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="signout-btn" (click)="signOut()">
+      <span>🚪</span> Sign Out
+    </button>
+  </div>
+
 </div>
-<!-- Page loads here -->
-<router-outlet></router-outlet>

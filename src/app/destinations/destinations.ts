@@ -1,7 +1,10 @@
 import { Component,OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Currency } from '../currency';
 interface Destination {
+  id: number;
   name: string;
   description: string;
   image: string;
@@ -13,7 +16,7 @@ interface Destination {
 }
 @Component({
   selector: 'app-destinations',
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,RouterLink],
   templateUrl: './destinations.html',
   styleUrl: './destinations.css',
 })
@@ -26,7 +29,9 @@ export class Destinations implements OnInit {
   searchText = '';
   userLat: number = 0;
   userLng: number = 0;
-  maxDistance = 5000;
+  maxDistance = 20000;
+
+  constructor(public currencyService: Currency) {}
   resetFilters() {
   this.selectedCategory = 'all';
   this.selectedRating = 0;
@@ -37,6 +42,9 @@ export class Destinations implements OnInit {
   this.visibleCount = 8;
 }
   ngOnInit(){
+    this.destinations.sort((a,b)=>
+a.name.localeCompare(b.name)
+);
     if(navigator.geolocation){
         navigator.geolocation.getCurrentPosition(position => {
         this.userLat = position.coords.latitude;
@@ -60,6 +68,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
 }
   destinations: Destination[] = [
     {
+      id:0,
       name: 'Goa',
       description: 'Famous for beaches, nightlife and water sports.',
       image: 'assets/goa.jpg',
@@ -70,6 +79,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 74.1240
     },
     {
+      id:1,
       name: 'Manali',
       description: 'A beautiful hill station surrounded by mountains.',
       image: 'assets/jaipur.jpg',
@@ -80,6 +90,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 77.1887
     },
     {
+      id:2,
   name: 'Ooty',
   description: 'Queen of hill stations with tea gardens and cool climate.',
   image: 'assets/ooty.jpg',
@@ -90,6 +101,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 76.6394
 },
 {
+  id:3,
   name: 'Mysore',
   description: 'Famous for its royal palace and cultural heritage.',
   image: 'assets/mysore.jpg',
@@ -100,6 +112,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 78.4867
 },
 {
+  id:4,
   name: 'Hyderabad',
   description: 'City of pearls known for Charminar and biryani.',
   image: 'assets/hyd.jpg',
@@ -110,6 +123,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 78.4867
 },
 {
+  id:5,
   name: 'Rishikesh',
   description: 'Yoga capital of the world with river rafting.',
   image: 'assets/ris.jpg',
@@ -120,6 +134,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 78.2676
 },
 {
+  id:6,
   name: 'Shimla',
   description: 'Beautiful hill station with snow and colonial charm.',
   image: 'assets/simla.jpg',
@@ -130,6 +145,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 77.1734
 },
 {
+  id:7,
   name: 'Udaipur',
   description: 'City of lakes with stunning royal palaces.',
   image: 'assets/udai.jpg',
@@ -140,6 +156,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 73.7125
 },
 {
+  id:8,
   name: 'Andaman',
   description: 'Crystal clear waters and peaceful island vibes.',
   image: 'assets/andaman.jpg',
@@ -149,6 +166,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 92.7265
 },
 {
+  id:9,
   name: 'Coorg',
   description: 'Coffee plantations and misty mountain views.',
   image: 'assets/coorg.jpg',
@@ -158,6 +176,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 75.7382
 },
 {
+  id:10,
   name: 'Varanasi',
   description: 'Spiritual city with ancient ghats on the Ganga.',
   image: 'assets/kasi.jpg',
@@ -168,6 +187,7 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 82.9739
 },
 {
+    id:11,
   name: 'Dubai',
   description: 'Adventure paradise with breathtaking landscapes.',
   image: 'assets/dubai.jpg',
@@ -178,16 +198,18 @@ calculateDistance(lat1:number, lon1:number, lat2:number, lon2:number){
   lng: 55.2708
 },
 {
+  id:12,
   name: 'Maldives',
   description: 'Luxury island destination with crystal clear waters.',
   image: 'assets/maldives.jpg',
   category: 'international',
   rating: 3,
     price: 27000,
-    lat: 4.1755,
-  lng: 73.5093
+    lat: 1.9777,
+  lng: 73.5361
 },
 {
+  id:13,
   name: 'Paris',
   description: 'Luxury destination with crystal lights.',
   image: 'assets/paris.jpg',
@@ -198,6 +220,7 @@ lat: 48.8566,
   lng: 2.3522
 },
 {
+  id:14,
   name: 'Switzerland',
   description: 'Luxury destination with spiritual city.',
   image: 'assets/swi.jpg',
@@ -208,6 +231,7 @@ lat: 48.8566,
   lng: 7.4474
 },
 {
+  id:15,
       name: 'Tirupati',
       description: 'Sacred Himalayan temple dedicated to Lord Venkateswara Swamy.',
       image: 'assets/ttd.jpg',
@@ -217,7 +241,8 @@ lat: 48.8566,
     lat: 13.6288,
   lng: 79.4192
     },
-    {
+{
+  id:16,
   name: 'Kedarnath',
   description: 'Sacred Himalayan temple dedicated to Lord Shiva.',
   image: 'assets/kedarnath.jpg',
@@ -228,6 +253,7 @@ lat: 48.8566,
   lng: 79.0669
 },
 {
+  id:17,
   name: 'Pondicherry',
   description: 'French colonial town with beaches and cafes.',
   image: 'assets/pondi cherry.jpg',
@@ -238,6 +264,7 @@ lat: 48.8566,
   lng: 79.8083
 },
 {
+  id:18,
   name: 'Agra',
   description: 'Home to the iconic Taj Mahal and Mughal heritage.',
   image: 'assets/agra.jpg',
@@ -248,6 +275,7 @@ lat: 48.8566,
   lng: 78.0081
 },
 {
+  id:19,
   name: 'Ayodhya Ram Mandir',
   description: 'Holy birthplace of Lord Rama and spiritual center.',
   image: 'assets/Mandir.jpg',
@@ -258,6 +286,7 @@ lat: 48.8566,
   lng: 82.2043
 },
 {
+  id:20,
   name: 'Arunachalam',
   description: 'Beautiful northeastern state with mountains and monasteries.',
   image: 'assets/arunachalam.jpg',
@@ -268,6 +297,7 @@ lat: 48.8566,
   lng: 79.0747
 },
 {
+  id:21,
   name: 'Gateway of India',
   description: 'Historic monument overlooking the Arabian Sea in Mumbai.',
   image: 'assets/Gateway-to-India.jpg',
@@ -278,6 +308,7 @@ lat: 48.8566,
   lng: 72.8347
 },
 {
+  id:22,
   name: 'Meenakshi Temple',
   description: 'Famous temple in Madurai known for its colorful towers.',
   image: 'assets/mennaksahi.jpg',
@@ -288,6 +319,7 @@ lat: 48.8566,
   lng: 78.1193
 },
 {
+  id:23,
   name: 'Jagannath Temple',
   description: 'Sacred temple in Puri known for the Rath Yatra festival.',
   image: 'assets/jagannath-temple.jpg',
@@ -298,6 +330,7 @@ lat: 48.8566,
   lng: 85.8312
 },
 {
+  id:24,
   name: 'Jaipur',
   description: 'Pink City famous for palaces and royal heritage.',
   image: 'assets/jaipur.jpg',
@@ -308,6 +341,7 @@ lat: 48.8566,
   lng: 75.7873
 },
 {
+  id:25,
   name: 'Gangtok',
   description: 'Capital of Sikkim with scenic Himalayan views.',
   image: 'assets/gangtok.jpg',
@@ -318,6 +352,7 @@ lat: 48.8566,
   lng: 88.6065
 },
 {
+  id:26,
   name: 'Red Fort',
   description: 'Historic Mughal fort in Delhi and UNESCO heritage site.',
   image: 'assets/redfort.jpg',
@@ -328,6 +363,7 @@ lat: 48.8566,
   lng: 77.2410
 },
 {
+  id:27,
   name: 'Golden Temple',
   description: 'Spiritual center of Sikhism located in Amritsar.',
   image: 'assets/golden temple.jpg',
@@ -338,6 +374,7 @@ lat: 48.8566,
   lng: 74.8765
 },
 {
+  id:28,
   name: 'Hong Kong',
   description: 'Vibrant city known for skyline, shopping and harbor views.',
   image: 'assets/Hong kong.jpg',
@@ -348,6 +385,7 @@ lat: 48.8566,
   lng: 114.1694
 },
 {
+  id:29,
   name: 'Tokyo',
   description: 'Modern city with rich culture and technology.',
   image: 'assets/tokyo.jpg',
@@ -358,6 +396,7 @@ lat: 48.8566,
   lng: 139.6503
 },
 {
+  id:30,
   name: 'Vietnam',
   description: 'Beautiful country known for landscapes and street food.',
   image: 'assets/vietnam.jpg',
@@ -368,6 +407,7 @@ lat: 48.8566,
   lng: 105.8342
 },
 {
+  id:31,
   name: 'Bangkok',
   description: 'Thailand capital famous for temples and nightlife.',
   image: 'assets/bangkok.jpg',
@@ -378,6 +418,7 @@ lat: 48.8566,
   lng: 100.5018
 },
 {
+  id:32,
   name: 'Bali',
   description: 'Indonesian island known for beaches and temples.',
   image: 'assets/bali.jpg',
@@ -388,6 +429,7 @@ lat: 48.8566,
   lng: 115.0920
 },
 {
+  id:33,
   name: 'Abu Dhabi',
   description: 'Luxury destination with grand mosques and desert safari.',
   image: 'assets/abu dhabi.jpg',
@@ -398,6 +440,7 @@ lat: 48.8566,
   lng: 54.3773
 },
 {
+  id:34,
   name: 'Nepal',
   description: 'Famous hill station in known for tea plantations and misty mountains.',
   image: 'assets/munnar.jpg',
@@ -408,6 +451,7 @@ lat: 48.8566,
   lng: 85.3240
 },
 {
+  id:35,
   name: 'Singapore',
   description: 'Modern city-state known for gardens and skyline.',
   image: 'assets/sing.jpg',
@@ -418,9 +462,10 @@ lat: 48.8566,
   lng: 103.8198
 },
 {
+  id:36,
   name: 'Munnar',
   description: 'Famous hill station in Kerala known for tea plantations and misty mountains.',
-  image: 'assets/munnar.jpg',
+  image: 'assets/munnar1.jpg',
   category: 'india',
   rating: 4,
   price: 15000,
@@ -428,6 +473,7 @@ lat: 48.8566,
   lng: 103.8198
 },
 {
+  id:37,
   name: 'Shillong',
   description: 'Beautiful hill station called the Scotland of the East.',
   image: 'assets/shillong.jpg',
@@ -438,6 +484,7 @@ lat: 48.8566,
   lng: 91.8933
 },
 {
+  id:38,
   name: 'Statue of Unity',
   description: 'World’s tallest statue dedicated to Sardar Vallabhbhai Patel.',
   image: 'assets/statue-of-unity.jpg',
@@ -448,6 +495,7 @@ lat: 48.8566,
   lng: 73.7191
 },
 {
+  id:39,
   name: 'Katra (Vaishno Devi)',
   description: 'Holy pilgrimage town and base for Vaishno Devi temple trek.',
   image: 'assets/katra.jpg',
@@ -458,6 +506,7 @@ lat: 48.8566,
   lng: 74.9316
 },
 {
+  id:40,
   name: 'Aurangabad',
   description: 'Historic city known for Ajanta and Ellora caves.',
   image: 'assets/aurangabad,jpg.jpg',
@@ -468,6 +517,7 @@ lat: 48.8566,
   lng: 75.3433
 },
 {
+  id:41,
   name: 'Rajas Seat Coorg',
   description: 'Famous sunset viewpoint surrounded by scenic valleys.',
   image: 'assets/rajas-seat.jpg',
@@ -478,6 +528,7 @@ lat: 48.8566,
   lng: 75.7382
 },
 {
+  id:42,
   name: 'Kolkata',
   description: 'Cultural capital of India known for heritage and festivals.',
   image: 'assets/kolkata.jpg',
@@ -488,6 +539,7 @@ lat: 48.8566,
   lng: 88.3639
 },
 {
+  id:43,
   name: 'Nubra Valley',
   description: 'Cold desert valley in Ladakh famous for sand dunes and monasteries.',
   image: 'assets/Nubra Valley.jpg',
@@ -498,6 +550,7 @@ lat: 48.8566,
   lng: 77.5676
 },
 {
+  id:44,
   name: 'Sahara desert',
   description: 'Desert valley in Ladakh famous for sand dunes and monasteries.',
   image: 'assets/Nubra Valley.jpg',
@@ -508,6 +561,7 @@ lat: 48.8566,
   lng: 25.6628
 },
 {
+  id:45,
   name: 'Dwaraka',
   description: 'Ancient holy city associated with Lord Krishna.',
   image: 'assets/dwaraka.jpg',
@@ -518,6 +572,7 @@ lat: 48.8566,
   lng: 68.9685
 },
 {
+  id:46,
   name: 'Rameshwaram',
   description: 'Sacred island town famous for Ramanathaswamy temple.',
   image: 'assets/rameshwaram.jpg',
@@ -529,6 +584,7 @@ lat: 48.8566,
 },
 
 {
+  id:47,
   name: 'Malaysia',
   description: 'Beautiful Southeast Asian country known for beaches and skyscrapers.',
   image: 'assets/malaysia.jpg',
@@ -539,9 +595,10 @@ lat: 48.8566,
   lng: 101.6869
 },
 {
+  id:48,
   name: 'London',
   description: 'Beautiful Southeast European country known for beaches and skyscrapers.',
-  image: 'assets/malaysia.jpg',
+  image: 'assets/london1.jpg',
   category: 'international',
   rating: 4,
   price: 65000,
@@ -549,6 +606,7 @@ lat: 48.8566,
   lng: -0.1278
 },
 {
+  id:49,
   name: 'Thailand',
   description: 'Popular travel destination with beaches, temples, and nightlife.',
   image: 'assets/thailand.jpg',
@@ -559,6 +617,7 @@ lat: 48.8566,
   lng: 100.5018
 },
 {
+  id:50,
   name: 'Austraila',
   description: 'Popular travel destination with beaches, places, and nightlife.',
   image: 'assets/thailand.jpg',
@@ -569,6 +628,7 @@ lat: 48.8566,
   lng: 151.2093
 },
 {
+  id:51,
   name: 'Indonesia',
   description: 'Island nation famous for Bali and tropical landscapes.',
   image: 'assets/indonesia.jpg',
@@ -579,6 +639,7 @@ lat: 48.8566,
   lng: 106.8456
 },
 {
+  id:52,
   name: 'Greece',
   description: 'Historic European country known for islands and ancient ruins.',
   image: 'assets/greece.jpg',
@@ -590,6 +651,7 @@ lat: 48.8566,
 
 },
 {
+  id:53,
   name: 'Canada',
   description: 'Beautiful country with mountains, lakes, and modern cities.',
   image: 'assets/canada.jpg',
@@ -600,6 +662,7 @@ lat: 48.8566,
   lng: -75.6972
 },
 {
+  id:54,
   name: 'Italy',
   description: 'Famous for art, architecture, and romantic cities.',
   image: 'assets/italy.jpg',
@@ -610,6 +673,7 @@ lat: 48.8566,
   lng: -75.6972
 },
 {
+  id:55,
   name: 'New Zealand',
   description: 'Adventure paradise with stunning mountains and lakes.',
   image: 'assets/new-zealand.jpg',
@@ -620,6 +684,7 @@ lat: 48.8566,
   lng: 174.7756
 },
 {
+  id:56,
   name: 'Egypt',
   description: 'Historic land of pyramids, deserts, and ancient civilization.',
   image: 'assets/egypt.jpg',
@@ -630,6 +695,7 @@ lat: 48.8566,
   lng: 31.2357
 },
 {
+  id:57,
   name: 'United Kingdom',
   description: 'Historic country known for London, castles, and culture.',
   image: 'assets/uk.jpg',
