@@ -13,9 +13,9 @@ import { AuthService } from '../services/auth.service';
 })
 export class Login implements OnInit {
   form!: ReturnType<FormBuilder['group']>;
-  showPass    = false;
+  showPass     = false;
   isSubmitting = false;
-  error       = '';
+  error        = '';
   private returnUrl = '/home';
 
   constructor(
@@ -24,6 +24,7 @@ export class Login implements OnInit {
     private router: Router,
     private route: ActivatedRoute
   ) {
+    (window as any).authService = this.auth;
     this.form = this.fb.group({
       name:     ['', [Validators.required, Validators.minLength(2)]],
       email:    ['', [Validators.required, Validators.email]],
@@ -31,13 +32,12 @@ export class Login implements OnInit {
     });
   }
 
-  ngOnInit() {
-    // Already logged in → skip login page
+ngOnInit() {
     if (this.auth.isLoggedIn()) {
       this.router.navigate(['/home']);
       return;
     }
-    // Capture returnUrl from query params (set by authGuard)
+
     this.returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/home';
   }
 
@@ -61,4 +61,16 @@ export class Login implements OnInit {
       }
     }, 900);
   }
+
+  loginWithGoogle() {
+  this.auth.loginWithGoogle()
+    .then((res: any) => {
+      console.log("Google login success", res);
+      this.router.navigate(['/home']); // redirect after login
+    })
+    .catch((err: any) => {
+      console.error("Google login error", err);
+      this.error = "Google login failed";
+    });
+}
 }

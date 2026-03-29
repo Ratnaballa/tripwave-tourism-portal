@@ -25,7 +25,7 @@ export const routes: Routes = [
   { path: 'wishlist',        component: Wishlist },
   { path: 'login',           component: Login },
 
-  // ── Protected routes ──────────────────────────────────────────────────────
+  // ── Protected routes 
   { path: 'bookings/:id',    component: Booking,        canActivate: [authGuard] },
   { path: 'payment',         component: Payment,        canActivate: [authGuard] },
   { path: 'booking-success', component: BookingSuccess, canActivate: [authGuard] },

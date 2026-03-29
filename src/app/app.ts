@@ -1,5 +1,5 @@
 import { Component, OnInit, effect } from '@angular/core';
-import { RouterModule, RouterLink, Router } from '@angular/router';
+import { RouterModule, RouterLink, Router,RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { WishlistService } from './services/wishlist';
 import { AuthService } from './services/auth.service';
@@ -8,7 +8,7 @@ import { ThemeService, Theme } from './services/theme.service';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterModule, RouterLink, CommonModule],
+  imports: [RouterModule, RouterLink, CommonModule, RouterOutlet],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })

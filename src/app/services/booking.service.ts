@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-
+import { Firestore, collection, addDoc } from '@angular/fire/firestore';
 export interface BookingRecord {
   id: number;
   destinationId: number;
@@ -20,7 +20,7 @@ export interface BookingRecord {
   days: number;
   roomType: string;
   notes?: string;
-  userEmail: string;   // ← links booking to logged-in user
+  userEmail: string;   
 }
 
 const KEY            = 'bookings';
@@ -32,7 +32,7 @@ export interface CancelledRecord extends BookingRecord {
 
 @Injectable({ providedIn: 'root' })
 export class BookingService {
-
+  constructor(private firestore: Firestore) {}
   getAll(): BookingRecord[] {
     try {
       const data = JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -54,12 +54,27 @@ export class BookingService {
   }
 
   save(booking: BookingRecord): void {
-    const existing = this.getAll();
-    existing.push(booking);
-    localStorage.setItem(KEY, JSON.stringify(existing));
-    console.log(`[BookingService] Saved booking #${booking.id} for "${booking.destination}" | user: ${booking.userEmail}`);
-  }
 
+  console.log("Saving booking..."); // 👈 ADD THIS
+
+  // ✅ LOCAL STORAGE (your existing)
+  const existing = this.getAll();
+  existing.push(booking);
+  localStorage.setItem(KEY, JSON.stringify(existing));
+
+  // ✅ FIREBASE
+  const ref = collection(this.firestore, 'bookings');
+
+  console.log("Sending to Firebase..."); // 👈 ADD THIS
+
+  addDoc(ref, booking)
+    .then(() => {
+      console.log("Saved to Firebase ✅");
+    })
+    .catch(err => {
+      console.error("Firebase error ❌", err);
+    });
+}
   cancel(id: number): void {
     const all     = this.getAll();
     const target  = all.find(b => b.id === id);
