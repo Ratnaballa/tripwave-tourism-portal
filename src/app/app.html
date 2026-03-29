@@ -16,25 +16,16 @@
       <span class="badge">{{ wishlistCount }}</span>
     </div>
   </ul>
-  <!-- Logged out: Login button -->
   <button class="primary-btn login-btn" *ngIf="!isLoggedIn" routerLink="/login">Login</button>
-
-  <!-- Logged in: User avatar chip -->
   <div class="user-chip" *ngIf="isLoggedIn" routerLink="/profile">
     <span class="user-avatar">{{ userName[0] | uppercase }}</span>
     <span class="user-name">{{ userName }}</span>
   </div>
 </nav>
-
-<!-- PAGE CONTENT -->
-<div class="page-content">
+  <div class="page-content">
   <router-outlet></router-outlet>
 </div>
-
-<!-- Sidebar Overlay -->
 <div class="sidebar-overlay" *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
-
-<!-- Sidebar -->
 <div class="sidebar" [class.open]="isSidebarOpen">
 
   <div class="sidebar-header">
@@ -42,7 +33,6 @@
     <span class="close-btn" (click)="toggleSidebar()">✖</span>
   </div>
 
-  <!-- USER CARD (logged in) -->
   <div class="sb-user-card" *ngIf="isLoggedIn">
     <div class="sb-user-avatar">{{ userName[0] | uppercase }}</div>
     <div class="sb-user-info">
@@ -51,7 +41,6 @@
     </div>
   </div>
 
-  <!-- NAVIGATE -->
   <div class="sidebar-group">
     <span class="sidebar-group-label">NAVIGATE</span>
     <ul class="sidebar-links">
@@ -78,7 +67,6 @@
     </ul>
   </div>
 
-  <!-- ACCOUNT -->
   <div class="sidebar-group">
     <span class="sidebar-group-label">ACCOUNT</span>
     <ul class="sidebar-links">
@@ -91,7 +79,6 @@
     </ul>
   </div>
 
-  <!-- FEATURES -->
   <div class="sidebar-group">
     <span class="sidebar-group-label">FEATURES</span>
     <ul class="sidebar-links">
@@ -101,7 +88,6 @@
     </ul>
   </div>
 
-  <!-- SUPPORT -->
   <div class="sidebar-group">
     <span class="sidebar-group-label">SUPPORT</span>
     <ul class="sidebar-links">
@@ -111,7 +97,6 @@
     </ul>
   </div>
 
-  <!-- AUTH -->
   <div class="sidebar-footer">
     <button class="signout-btn" (click)="signOut()">
       <span>🚪</span> Sign Out
@@ -119,4 +104,3 @@
   </div>
 
 </div>
-<router-outlet></router-outlet>
