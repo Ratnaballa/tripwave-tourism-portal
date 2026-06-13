@@ -1,111 +1,110 @@
-<section class="hero">
-  <div class="hero-content">
-    <h1>Explore Incredible Destinations</h1>
-    <p>Discover the most beautiful places around the world with TripWave.</p>
+<!-- HERO -->
+<section class="dp-hero">
+  <div class="dp-hero-bg"></div>
+  <div class="dp-hero-overlay"></div>
+  <div class="dp-hero-body">
+    <span class="dp-pill">✦ 63 Destinations Worldwide</span>
+    <h1 class="dp-hero-title">Find Your Next<br><span class="dp-hero-hl">Dream Destination</span></h1>
+    <p class="dp-hero-sub">Handpicked places across India and the world — explore, filter and book instantly.</p>
   </div>
 </section>
-<section class="popular-section">
-  <h2>Popular Destinations</h2>
-  <!-- Category Filter -->
-  <div class="filter-buttons">
-    <button
-      [class.active]="selectedCategory=='all'"
-      (click)="selectedCategory='all'">
-      All
-    </button>
-    <button
-      [class.active]="selectedCategory=='india'"
-      (click)="selectedCategory='india'">
-      India
-    </button>
-    <button
-      [class.active]="selectedCategory=='international'"
-      (click)="selectedCategory='international'">
-      International
-    </button>
+
+<!-- FILTERS -->
+<section class="dp-section">
+
+  <!-- Category Pills -->
+  <div class="dp-pills">
+    <button class="dp-pill-btn" [class.active]="selectedCategory=='all'"           (click)="selectedCategory='all'">🌍 All</button>
+    <button class="dp-pill-btn" [class.active]="selectedCategory=='india'"         (click)="selectedCategory='india'">🇮🇳 India</button>
+    <button class="dp-pill-btn" [class.active]="selectedCategory=='international'" (click)="selectedCategory='international'">✈️ International</button>
   </div>
+
   <!-- Filter Bar -->
-  <div class="filter-bar">
-    <div class="search-box">
-    <input
-      type="text"
-      placeholder=" Search destination..."
-      [(ngModel)]="searchText"
-    />
-  </div>
-    <!-- Rating Filter -->
+  <div class="dp-filter-bar">
+    <div class="dp-search-wrap">
+      <span class="dp-search-icon">🔍</span>
+      <input type="text" placeholder="Search destinations..." [(ngModel)]="searchText" />
+    </div>
     <select [(ngModel)]="selectedRating">
       <option value="0">All Ratings</option>
       <option value="2">Below 3★</option>
       <option value="3">3★ & above</option>
-      <option value="2">Below 4★</option>
       <option value="4">4★ & above</option>
       <option value="5">5★ only</option>
     </select>
-    <!-- Budget Filter -->
     <select [(ngModel)]="maxPrice">
-      <option value="100000">All Budgets</option>
-      <option value="20000">Below ₹20,000</option>
-      <option value="50000">Below ₹50,000</option>
-      <option value="80000">Below ₹80,000</option>
+      <option value="250000">All Budgets</option>
+      <option value="20000">Under ₹20,000</option>
+      <option value="50000">Under ₹50,000</option>
+      <option value="80000">Under ₹80,000</option>
+      <option value="150000">Under ₹1,50,000</option>
     </select>
     <select [(ngModel)]="maxDistance">
       <option value="20000">Anywhere</option>
-  <option value="500">Within 500 km</option>
-  <option value="1000">Within 1000 km</option>
-  <option value="5000">Within 5000 km</option>
-</select>
-    <!-- Sort Filter -->
-    <select [(ngModel)]="sortOption">
-       <option value="">Sort By</option>
-        <option value="priceLow">Price: Low → High</option>
-        <option value="priceHigh">Price: High → Low</option>
-      <option value="ratingHigh">Rating: High → Low</option>
+      <option value="500">Within 500 km</option>
+      <option value="1000">Within 1000 km</option>
+      <option value="5000">Within 5000 km</option>
     </select>
-    <!-- Reset Filter -->
-    <button class="reset-btn" (click)="resetFilters()">
-      Reset
-    </button>
+    <select [(ngModel)]="sortOption">
+      <option value="">Sort By</option>
+      <option value="priceLow">Price: Low → High</option>
+      <option value="priceHigh">Price: High → Low</option>
+      <option value="ratingHigh">Top Rated</option>
+    </select>
+    <button class="dp-reset-btn" (click)="resetFilters()">↺ Reset</button>
   </div>
-  <!-- Destination Cards -->
-  <div class="card-grid">
-    <div class="card" *ngFor="let place of visibleDestinations">
-      <div class="card-image-wrapper">
-        <img [src]="place.image" alt="{{ place.name }}">
-        <div class="card-overlay" [routerLink]="['/explore', place.id]">
-          <span class="overlay-text">View Details</span>
+
+  <!-- Results count -->
+  <div class="dp-results-row">
+    <span class="dp-results-count">
+      Showing <strong>{{ visibleDestinations.length }}</strong> of <strong>{{ filteredDestinations.length }}</strong> destinations
+    </span>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="dp-grid">
+    <div class="dp-card" *ngFor="let place of visibleDestinations" [routerLink]="['/explore', place.id]">
+
+      <img class="dp-card-img" [src]="place.image" [alt]="place.name" loading="lazy" />
+      <div class="dp-card-gradient"></div>
+      <div class="dp-card-shine"></div>
+
+      <span class="dp-card-cat" [class.intl]="place.category === 'international'">
+        {{ place.category === 'india' ? '🇮🇳 India' : '🌍 Intl' }}
+      </span>
+
+      <div class="dp-card-rating">
+        <span class="dp-card-star">★</span>{{ place.rating }}.0
+      </div>
+
+      <div class="dp-card-content">
+        <div class="dp-card-meta">
+          <span class="dp-card-dist">📍 {{ calculateDistance(userLat, userLng, place.lat ?? 0, place.lng ?? 0) | number:'1.0-0' }} km</span>
         </div>
-        <div class="rating-badge">
-          <b>{{ place.rating }}</b> <span class="star-icon">★</span>
+        <h3 class="dp-card-name">{{ place.name }}</h3>
+        <p class="dp-card-desc">{{ place.description }}</p>
+        <div class="dp-card-bottom">
+          <span class="dp-card-price">{{ currencyService.getCurrencySymbol(place.category) }}{{ currencyService.convertPrice(place.price, place.category) | number }}</span>
+          <span class="dp-card-cta">Explore →</span>
         </div>
       </div>
-      <div class="card-content">
-        <div class="card-header">
-          <h3>{{ place.name }}</h3>
-          <span class="price">{{ currencyService.getCurrencySymbol(place.category) }} {{ currencyService.convertPrice(place.price, place.category) }}</span>
-        </div>
-        <p class="description">{{ place.description }}</p>
-        
-        <div class="card-footer">
-          <span class="distance">
-            📍 {{ calculateDistance(userLat, userLng, place.lat ?? 0, place.lng ?? 0) | number:'1.0-0' }} km away
-          </span>
-          <button [routerLink]="['/explore', place.id]" class="explore-btn">
-            Explore <span class="arrow">→</span>
-          </button>
-        </div>
-      </div>
+
     </div>
   </div>
-  <div class="load-more-container">
-  <button
-    class="load-more-btn"
-    *ngIf="visibleCount < filteredDestinations.length"
-    (click)="loadMore()">
-    Load More Destinations
-  </button>
-</div>
-<p *ngIf="filteredDestinations.length === 0" class="no-results" style="font-size: larger; color: rgb(17, 5, 127);">
-No destinations found 
-</p>
+
+  <!-- Empty State -->
+  <div class="dp-empty" *ngIf="filteredDestinations.length === 0">
+    <div class="dp-empty-icon">🗺️</div>
+    <h3>No destinations found</h3>
+    <p>Try adjusting your filters or search term.</p>
+    <button class="dp-empty-btn" (click)="resetFilters()">Reset Filters</button>
+  </div>
+
+  <!-- Load More -->
+  <div class="dp-load-wrap" *ngIf="visibleCount < filteredDestinations.length">
+    <button class="dp-load-btn" (click)="loadMore()">
+      Load More <span>↓</span>
+    </button>
+  </div>
+
 </section>

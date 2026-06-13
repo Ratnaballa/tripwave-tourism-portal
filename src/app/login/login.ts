@@ -24,7 +24,6 @@ export class Login implements OnInit {
     private router: Router,
     private route: ActivatedRoute
   ) {
-    (window as any).authService = this.auth;
     this.form = this.fb.group({
       name:     ['', [Validators.required, Validators.minLength(2)]],
       email:    ['', [Validators.required, Validators.email]],
@@ -32,12 +31,11 @@ export class Login implements OnInit {
     });
   }
 
-ngOnInit() {
+  ngOnInit() {
     if (this.auth.isLoggedIn()) {
       this.router.navigate(['/home']);
       return;
     }
-
     this.returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/home';
   }
 
@@ -62,15 +60,19 @@ ngOnInit() {
     }, 900);
   }
 
+  signup() {
+    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+    const ok = this.auth.login(
+      this.f['email'].value!,
+      this.f['password'].value!,
+      this.f['name'].value!
+    );
+    if (ok) this.router.navigateByUrl(this.returnUrl);
+  }
+
   loginWithGoogle() {
-  this.auth.loginWithGoogle()
-    .then((res: any) => {
-      console.log("Google login success", res);
-      this.router.navigate(['/home']); // redirect after login
-    })
-    .catch((err: any) => {
-      console.error("Google login error", err);
-      this.error = "Google login failed";
-    });
-}
+    this.auth.loginWithGoogle()
+      .then(() => this.router.navigate(['/home']))
+      .catch(() => { this.error = 'Google login failed. Please try again.'; });
+  }
 }

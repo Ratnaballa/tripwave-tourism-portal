@@ -14,6 +14,7 @@ import { Settings }       from './settings/settings';
 import { Offers }         from './offers/offers';
 import { Support }        from './support/support';
 import { Contact }        from './contact/contact';
+import { NotFound } from './not-found/not-found';
 import { authGuard }      from './services/auth.guard';
 
 export const routes: Routes = [
@@ -37,4 +38,5 @@ export const routes: Routes = [
   // ── Public support pages ──────────────────────────────────────────────────
   { path: 'support',         component: Support },
   { path: 'contact',         component: Contact },
+  { path: '**',              component: NotFound },
 ];

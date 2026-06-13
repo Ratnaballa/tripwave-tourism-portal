@@ -32,7 +32,7 @@ export class Wishlist implements OnInit {
   }
 
   load() {
-    const ids = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const ids = this.wishlistService.getIds();
     this.allItems = DESTINATIONS.filter(d => ids.includes(d.id));
     this.applyFilterSort();
   }

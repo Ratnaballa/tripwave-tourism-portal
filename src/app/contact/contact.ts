@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ContactService } from '../services/contact.service'; // 🔥 ADD THIS
 
 @Component({
   selector: 'app-contact',
@@ -23,12 +24,16 @@ export class Contact {
     { icon: '🎁', label: 'Offers & Deals' },
     { icon: '🐛', label: 'Report a Bug' },
   ];
+
   selectedTopic = '';
 
   get f() { return this.contactForm.controls; }
   get msgLen() { return this.f['message'].value?.length || 0; }
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private contactService: ContactService   // 🔥 INJECT SERVICE
+  ) {
     this.contactForm = this.fb.group({
       name:    ['', [Validators.required, Validators.minLength(3)]],
       email:   ['', [Validators.required, Validators.email]],
@@ -41,14 +46,33 @@ export class Contact {
     this.selectedTopic = this.selectedTopic === label ? '' : label;
   }
 
-  sendMessage() {
-    if (this.contactForm.invalid) { this.contactForm.markAllAsTouched(); return; }
+  // 🔥 SINGLE FUNCTION (FINAL)
+  submit() {
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
+    }
+
     this.isSubmitting = true;
-    setTimeout(() => {
-      this.isSubmitting = false;
-      this.submitted = true;
-      this.contactForm.reset();
-      this.selectedTopic = '';
-    }, 1800);
+
+    const formData = {
+      ...this.contactForm.value,
+      topic: this.selectedTopic,
+      createdAt: new Date()   // 🔥 bonus
+    };
+
+    this.contactService.addContact(formData)
+      .then(() => {
+        alert("Message sent successfully!");
+        this.submitted = true;
+        this.contactForm.reset();
+        this.selectedTopic = '';
+      })
+      .catch(err => {
+        console.error(err);
+      })
+      .finally(() => {
+        this.isSubmitting = false;
+      });
   }
 }

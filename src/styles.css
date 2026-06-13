@@ -106,6 +106,83 @@ a {
 [data-theme="dark"] .ct-page            { background: #000000 !important; }
 [data-theme="dark"] .popular-section    { background: #000000 !important; }
 
+/* ── Profile page ── */
+[data-theme="dark"] .pf-page            { background: #000000 !important; }
+[data-theme="dark"] .pf-stats,
+[data-theme="dark"] .pf-card            { background: #111111 !important; border-color: rgba(255,255,255,0.06) !important; box-shadow: 0 4px 24px rgba(0,0,0,0.5) !important; }
+[data-theme="dark"] .pf-card-header     { border-color: rgba(255,255,255,0.07) !important; }
+[data-theme="dark"] .pf-card-title,
+[data-theme="dark"] .pf-info-val,
+[data-theme="dark"] .pf-action-text strong { color: #e2e8f0 !important; }
+[data-theme="dark"] .pf-info-label,
+[data-theme="dark"] .pf-stat-lbl,
+[data-theme="dark"] .pf-action-text span { color: #94a3b8 !important; }
+[data-theme="dark"] .pf-info-row,
+[data-theme="dark"] .pf-action-btn      { background: #1a1a1a !important; border-color: transparent !important; }
+[data-theme="dark"] .pf-info-row:hover,
+[data-theme="dark"] .pf-action-btn:hover { background: rgba(14,165,233,0.08) !important; border-color: rgba(14,165,233,0.2) !important; }
+[data-theme="dark"] .pf-stat-div        { background: rgba(255,255,255,0.08) !important; }
+[data-theme="dark"] .pf-signout-btn     { background: #111111 !important; }
+[data-theme="dark"] .pf-info-icon,
+[data-theme="dark"] .pf-action-icon     { background: rgba(14,165,233,0.12) !important; }
+[data-theme="dark"] .pf-avatar-ring::after { background: #000000 !important; }
+
+/* ── Home page ── */
+[data-theme="dark"] .hw-stats           { background: #111111 !important; border-color: rgba(255,255,255,0.08) !important; box-shadow: 0 8px 40px rgba(0,0,0,0.5) !important; }
+[data-theme="dark"] .hw-stat-div        { background: rgba(255,255,255,0.08) !important; }
+[data-theme="dark"] .hw-section-title   { color: #e2e8f0 !important; }
+[data-theme="dark"] .hw-section         { background: #000000 !important; }
+[data-theme="dark"] .hw-eyebrow         { color: #38bdf8 !important; }
+
+/* ── Login page ── */
+[data-theme="dark"] .login-page         { background: linear-gradient(135deg, #000000 0%, #0a1020 50%, #0a1f44 100%) !important; }
+[data-theme="dark"] .login-card         { background: #111111 !important; box-shadow: 0 32px 80px rgba(0,0,0,0.6) !important; }
+[data-theme="dark"] .login-title        { color: #e2e8f0 !important; }
+[data-theme="dark"] .login-sub          { color: #94a3b8 !important; }
+[data-theme="dark"] .logo-text          { color: #e2e8f0 !important; }
+[data-theme="dark"] .field-group label  { color: #94a3b8 !important; }
+[data-theme="dark"] .input-wrap         { background: #1a1a1a !important; border-color: rgba(255,255,255,0.12) !important; }
+[data-theme="dark"] .input-wrap:focus-within { background: #222222 !important; border-color: #38bdf8 !important; box-shadow: 0 0 0 4px rgba(56,189,248,0.1) !important; }
+[data-theme="dark"] .input-wrap input   { color: #e2e8f0 !important; }
+[data-theme="dark"] .demo-hint          { background: rgba(14,165,233,0.08) !important; border-color: rgba(14,165,233,0.2) !important; color: #7dd3fc !important; }
+[data-theme="dark"] .google-btn         { background: #1a1a1a !important; border-color: rgba(255,255,255,0.12) !important; color: #e2e8f0 !important; }
+[data-theme="dark"] .google-btn:hover   { border-color: #4285F4 !important; background: #222222 !important; }
+[data-theme="dark"] .signup-hint        { color: #94a3b8 !important; }
+[data-theme="dark"] .forgot-link        { color: #38bdf8 !important; }
+[data-theme="dark"] .login-divider p    { color: #64748b !important; }
+[data-theme="dark"] .login-divider span { background: rgba(255,255,255,0.08) !important; }
+
+/* ── Destinations page ── */
+[data-theme="dark"] .dest-page          { background: #000000 !important; }
+[data-theme="dark"] .dest-card          { background: #111111 !important; border-color: rgba(255,255,255,0.06) !important; }
+[data-theme="dark"] .dest-card-name     { color: #e2e8f0 !important; }
+[data-theme="dark"] .dest-card-desc     { color: #94a3b8 !important; }
+[data-theme="dark"] .dest-filter-row    { background: #111111 !important; border-color: rgba(255,255,255,0.06) !important; }
+[data-theme="dark"] .dest-pill          { background: #1a1a1a !important; border-color: rgba(255,255,255,0.1) !important; color: #94a3b8 !important; }
+[data-theme="dark"] .dest-pill.active   { background: rgba(56,189,248,0.12) !important; border-color: #38bdf8 !important; color: #38bdf8 !important; }
+[data-theme="dark"] .dest-search-wrap input { background: #1a1a1a !important; border-color: rgba(255,255,255,0.12) !important; color: #e2e8f0 !important; }
+[data-theme="dark"] .dest-result-count  { color: #94a3b8 !important; }
+
+/* ── Settings page ── */
+[data-theme="dark"] .settings-page      { background: #000000 !important; }
+[data-theme="dark"] .settings-nav       { background: #111111 !important; border-color: rgba(255,255,255,0.06) !important; }
+[data-theme="dark"] .settings-content   { background: #111111 !important; border-color: rgba(255,255,255,0.06) !important; }
+[data-theme="dark"] .settings-section   { border-color: rgba(255,255,255,0.06) !important; }
+[data-theme="dark"] .setting-block      { border-color: rgba(255,255,255,0.06) !important; }
+[data-theme="dark"] .toggle-row         { border-color: rgba(255,255,255,0.06) !important; }
+
+/* ── Explore / booking pages ── */
+[data-theme="dark"] .explore-page,
+[data-theme="dark"] .booking-page       { background: #000000 !important; }
+[data-theme="dark"] .explore-card,
+[data-theme="dark"] .booking-card       { background: #111111 !important; border-color: rgba(255,255,255,0.06) !important; }
+[data-theme="dark"] .explore-card h2,
+[data-theme="dark"] .explore-card h3,
+[data-theme="dark"] .booking-card h2,
+[data-theme="dark"] .booking-card h3    { color: #e2e8f0 !important; }
+[data-theme="dark"] .explore-card p,
+[data-theme="dark"] .booking-card p     { color: #94a3b8 !important; }
+
 /* ── Hero gradient fade to black ── */
 [data-theme="dark"] .hero::after        { background: linear-gradient(to top, #000000, transparent) !important; }
 

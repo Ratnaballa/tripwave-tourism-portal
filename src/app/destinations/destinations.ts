@@ -25,7 +25,7 @@ export class Destinations implements OnInit {
   visibleCount = 8;
   selectedCategory = 'all';
   selectedRating = 0;
-  maxPrice = 100000;
+  maxPrice = 250000;
   searchText = '';
   userLat: number = 0;
   userLng: number = 0;
@@ -35,7 +35,7 @@ export class Destinations implements OnInit {
   resetFilters() {
   this.selectedCategory = 'all';
   this.selectedRating = 0;
-  this.maxPrice = 100000;
+  this.maxPrice = 250000;
   this.maxDistance = 20000;
   this.searchText = '';
   this.sortOption = '';
@@ -704,6 +704,61 @@ lat: 48.8566,
   price: 85000,
   lat: 51.5074,
   lng: -0.1278
+},
+{
+  id:58,
+  name: 'Coimbatore',
+  description: 'Gateway to the Nilgiris with scenic waterfalls, ancient temples and a thriving textile culture.',
+  image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800',
+  category: 'india',
+  rating: 4,
+  price: 22000,
+  lat: 11.0168,
+  lng: 76.9558
+},
+{
+  id:59,
+  name: 'Santorini',
+  description: 'Iconic Greek island with white-washed cliffside villages, volcanic beaches and breathtaking Mediterranean sunsets.',
+  image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800',
+  category: 'international',
+  rating: 5,
+  price: 185000,
+  lat: 36.3932,
+  lng: 25.4615
+},
+{
+  id:60,
+  name: 'Petra',
+  description: 'Ancient rose-red city carved into rock in Jordan, one of the Seven Wonders of the World.',
+  image: 'https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?w=800',
+  category: 'international',
+  rating: 5,
+  price: 140000,
+  lat: 30.3285,
+  lng: 35.4444
+},
+{
+  id:61,
+  name: 'Meghalaya',
+  description: 'Abode of clouds with living root bridges, crystal-clear rivers, and the cleanest village in Asia.',
+  image: 'https://images.unsplash.com/photo-1600100397608-4b9a6e5e8e1a?w=800',
+  category: 'india',
+  rating: 5,
+  price: 32000,
+  lat: 25.4670,
+  lng: 91.3662
+},
+{
+  id:62,
+  name: 'Patagonia',
+  description: 'End-of-the-world wilderness in Argentina with dramatic glaciers, towering peaks and untouched landscapes.',
+  image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800',
+  category: 'international',
+  rating: 5,
+  price: 220000,
+  lat: -51.6230,
+  lng: -69.2168
 }
 
 ];

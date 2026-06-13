@@ -1,57 +1,130 @@
-<div class="page-wrapper">
-  <div class="page-hero">
-    <div class="page-hero-overlay">
-      <div class="page-badge">👤 Account</div>
-      <h1>My Profile</h1>
-      <p>Manage your personal information and travel preferences</p>
+<div class="pf-page">
+
+  <!-- Cover -->
+  <div class="pf-cover">
+    <div class="pf-cover-overlay"></div>
+    <div class="pf-cover-content">
+      <div class="pf-avatar-ring">
+        <div class="pf-avatar">{{ initial }}</div>
+      </div>
+      <div class="pf-cover-text">
+        <h1 class="pf-name">{{ name }}</h1>
+        <p class="pf-email-sub">{{ email }}</p>
+        <span class="pf-badge">✈ TripWave Member</span>
+      </div>
     </div>
   </div>
 
-  <div class="page-container">
-    <div class="profile-card">
-      <div class="avatar-wrap">
-        <div class="avatar">{{ initial }}</div>
-        <div class="avatar-info">
-          <h2>{{ name }}</h2>
-          <span class="member-badge">✈️ TripWave Member</span>
-        </div>
-      </div>
+  <div class="pf-body">
 
-      <div class="info-grid">
-        <div class="info-item">
-          <span class="info-icon">📧</span>
-          <div>
-            <span class="info-label">Email</span>
-            <span class="info-val">{{ email }}</span>
-          </div>
-        </div>
-        <div class="info-item">
-          <span class="info-icon">🧳</span>
-          <div>
-            <span class="info-label">Total Bookings</span>
-            <span class="info-val">{{ bookingCount }}</span>
-          </div>
-        </div>
-        <div class="info-item">
-          <span class="info-icon">📍</span>
-          <div>
-            <span class="info-label">Location</span>
-            <span class="info-val">India</span>
-          </div>
-        </div>
-        <div class="info-item">
-          <span class="info-icon">🗓️</span>
-          <div>
-            <span class="info-label">Member Since</span>
-            <span class="info-val">{{ memberSince }}</span>
-          </div>
-        </div>
+    <!-- Stats -->
+    <div class="pf-stats">
+      <div class="pf-stat">
+        <span class="pf-stat-num">{{ bookingCount }}</span>
+        <span class="pf-stat-lbl">Trips Booked</span>
       </div>
-
-      <div class="profile-actions">
-        <button routerLink="/my-bookings" class="btn-primary">View My Bookings</button>
-        <button routerLink="/settings" class="btn-outline">Edit Settings</button>
+      <div class="pf-stat-div"></div>
+      <div class="pf-stat">
+        <span class="pf-stat-num">{{ wishlistCount }}</span>
+        <span class="pf-stat-lbl">Wishlist</span>
+      </div>
+      <div class="pf-stat-div"></div>
+      <div class="pf-stat">
+        <span class="pf-stat-num">{{ memberSince }}</span>
+        <span class="pf-stat-lbl">Member Since</span>
       </div>
     </div>
+
+    <div class="pf-grid">
+
+      <!-- Account Info -->
+      <div class="pf-card">
+        <div class="pf-card-header">
+          <h3 class="pf-card-title">Account Info</h3>
+          <span class="pf-card-icon">👤</span>
+        </div>
+        <div class="pf-info-list">
+          <div class="pf-info-row">
+            <div class="pf-info-icon">👤</div>
+            <div class="pf-info-content">
+              <span class="pf-info-label">Full Name</span>
+              <span class="pf-info-val">{{ name }}</span>
+            </div>
+          </div>
+          <div class="pf-info-row">
+            <div class="pf-info-icon">✉</div>
+            <div class="pf-info-content">
+              <span class="pf-info-label">Email Address</span>
+              <span class="pf-info-val">{{ email }}</span>
+            </div>
+          </div>
+          <div class="pf-info-row">
+            <div class="pf-info-icon">📍</div>
+            <div class="pf-info-content">
+              <span class="pf-info-label">Location</span>
+              <span class="pf-info-val">India</span>
+            </div>
+          </div>
+          <div class="pf-info-row">
+            <div class="pf-info-icon">🗓</div>
+            <div class="pf-info-content">
+              <span class="pf-info-label">Member Since</span>
+              <span class="pf-info-val">{{ memberSince }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="pf-card">
+        <div class="pf-card-header">
+          <h3 class="pf-card-title">Quick Actions</h3>
+          <span class="pf-card-icon">⚡</span>
+        </div>
+        <div class="pf-actions">
+          <button class="pf-action-btn" routerLink="/my-bookings">
+            <div class="pf-action-icon">🧳</div>
+            <div class="pf-action-text">
+              <strong>My Bookings</strong>
+              <span>View all your trips</span>
+            </div>
+            <span class="pf-action-arrow">→</span>
+          </button>
+          <button class="pf-action-btn" routerLink="/wishlist">
+            <div class="pf-action-icon">❤️</div>
+            <div class="pf-action-text">
+              <strong>Wishlist</strong>
+              <span>Saved destinations</span>
+            </div>
+            <span class="pf-action-arrow">→</span>
+          </button>
+          <button class="pf-action-btn" routerLink="/settings">
+            <div class="pf-action-icon">⚙️</div>
+            <div class="pf-action-text">
+              <strong>Settings</strong>
+              <span>Preferences & theme</span>
+            </div>
+            <span class="pf-action-arrow">→</span>
+          </button>
+          <button class="pf-action-btn" routerLink="/destinations">
+            <div class="pf-action-icon">🗺️</div>
+            <div class="pf-action-text">
+              <strong>Explore</strong>
+              <span>Discover destinations</span>
+            </div>
+            <span class="pf-action-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sign Out -->
+    <div class="pf-signout-wrap">
+      <button class="pf-signout-btn" (click)="signOut()">
+        <span>🚪</span> Sign Out
+      </button>
+    </div>
+
   </div>
 </div>

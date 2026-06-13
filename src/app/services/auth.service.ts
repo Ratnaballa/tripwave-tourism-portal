@@ -45,7 +45,7 @@ export class AuthService {
     return this._user()?.email ?? '';
   }
 
-  // 🔥 LOCAL LOGIN (optional fallback)
+  //  LOCAL LOGIN 
   login(email: string, password: string, name: string): boolean {
     if (!email || !password) return false;
 
@@ -61,7 +61,7 @@ export class AuthService {
     return true;
   }
 
-  // 🔥 GOOGLE LOGIN (FIXED)
+  // GOOGLE LOGIN 
   loginWithGoogle() {
     const provider = new GoogleAuthProvider();
 
@@ -85,29 +85,29 @@ export class AuthService {
       });
   }
 
-  // 🔥 SIGNUP
+  // SIGNUP
   signup(email: string, password: string) {
     return createUserWithEmailAndPassword(this.auth, email, password);
   }
 
-  // 🔥 FIREBASE LOGIN (FIXED)
-  loginFirebase(email: string, password: string) {
-    return signInWithEmailAndPassword(this.auth, email, password)
-      .then((res: any) => {
-        const user: AuthUser = {
-          name: res.user.displayName || 'User',
-          email: res.user.email || '',
-          isLoggedIn: true
-        };
+  // FIREBASE LOGIN (FIXED)
+  loginFirebase(email: string, password: string, name?: string) {
+  return signInWithEmailAndPassword(this.auth, email, password)
+    .then((res: any) => {
 
-        localStorage.setItem(this.KEY, JSON.stringify(user));
-        this._user.set(user);
+      const user: AuthUser = {
+        name: name || localStorage.getItem('temp_name') || 'User',  // 🔥 FIX
+        email: res.user.email || '',
+        isLoggedIn: true
+      };
 
-        console.log("Email login success:", user);
-        return user;
-      });
-  }
+      localStorage.setItem(this.KEY, JSON.stringify(user));
+      this._user.set(user);
 
+      console.log("Email login success:", user);
+      return user;
+    });
+}
   logout() {
     const email = this.getUserEmail();
 

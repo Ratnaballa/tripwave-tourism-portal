@@ -29,7 +29,7 @@
       </div>
 
       <!-- FORM -->
-      <div class="form-card" *ngIf="!submitted" [formGroup]="contactForm">
+      <form class="form-card" *ngIf="!submitted" [formGroup]="contactForm" (ngSubmit)="submit()">
 
         <div class="form-card-header">
           <h3>Send Us a Message</h3>
@@ -95,7 +95,7 @@
         </div>
 
         <!-- SUBMIT -->
-        <button class="btn-send" (click)="sendMessage()" [disabled]="contactForm.invalid || isSubmitting">
+        <button type="submit" class="btn-send" [disabled]="contactForm.invalid || isSubmitting">
           <ng-container *ngIf="!isSubmitting">
             <span>Send Message</span>
             <span class="send-arrow">→</span>
@@ -108,7 +108,7 @@
 
         <p class="privacy-note">🔒 Your information is private and will never be shared.</p>
 
-      </div>
+      </form>
     </div>
 
     <!-- RIGHT: INFO COLUMN -->

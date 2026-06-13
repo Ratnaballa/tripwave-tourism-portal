@@ -30,6 +30,7 @@ export class App implements OnInit {
       const user = this.auth.currentUser();
       this.isLoggedIn = !!user;
       this.userName = user ? user.name.split(' ')[0] : '';
+      this.wishlistService.refresh();
     });
   }
 
@@ -37,6 +38,8 @@ export class App implements OnInit {
     this.wishlistService.wishlistCount$.subscribe(count => {
       this.wishlistCount = count;
     });
+    // Refresh after auth state is ready
+    this.wishlistService.refresh();
   }
 
   toggleSidebar() { this.isSidebarOpen = !this.isSidebarOpen; }

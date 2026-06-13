@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DESTINATIONS } from '../destinations-data';
 import { Currency } from '../currency';
 
 @Component({
   selector: 'app-explore',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './explore.html',
   styleUrl: './explore.css',
 })
